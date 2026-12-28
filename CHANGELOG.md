@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- A phone held sideways gets its own layout, and on small phones the stick no longer covers the floor buttons.
+- The About box closes reliably on iPhone.
+
 ## 1.2.0
 
 - **People on the paths.** Students walk the mapped footpaths, alone or in twos, stop to talk on the Lawn, and thin out after dark.
