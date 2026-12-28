@@ -4,6 +4,7 @@
 
 - A phone held sideways gets its own layout, and on small phones the stick no longer covers the floor buttons.
 - The About box closes reliably on iPhone.
+- If a file is missing while a new version goes out, the page fetches it again by itself.
 
 ## 1.2.0
 
