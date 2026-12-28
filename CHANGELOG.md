@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- **Rooms look lived in.** Dorm rooms, classrooms, offices, labs and reading rooms are furnished one by one, with lamps, blinds and sunlight on the floor.
+- **Day and night indoors.** The time slider now changes the light inside too.
+- **Every room can be reached.** Corridors are wide enough to walk, and rooms that were cut off have a door.
+- **Search by the names people use**, in English and Chinese.
+- **On phones:** a walking stick indoors, lighter floors, and a wider view of the building you search for.
+
 ## 1.0.0
 
 The first public version.

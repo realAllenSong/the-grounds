@@ -39,6 +39,7 @@ body.in header{display:none}#floors strong{left:14px;top:calc(max(14px,env(safe-
 #floors>div{right:12px;top:50%;transform:translateY(-50%);flex-direction:column-reverse;flex-wrap:nowrap;padding:4px;border-radius:10px;background:var(--panel);max-height:46dvh;overflow:auto}#floors>div button{flex:none;width:42px;height:42px}
 #map{left:12px;top:calc(max(14px,env(safe-area-inset-top)) + 48px);width:112px;height:auto}
 #rooms{left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 114px);flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:0 12px;gap:6px}#rooms button{white-space:nowrap;padding:10px 14px;background:var(--panel);color:var(--ink);border-radius:9px}
-#hint{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 176px);width:max-content}}
+#hint{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 236px);width:max-content}}
 
 @media(min-width:641px) and (max-width:1100px){body:not(.in) #hint{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 118px);width:max-content}}
+@media(max-width:640px){body.in #stick{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 124px);right:20px}body.in:has(#rooms:not(:empty)) #stick{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 172px)}#floors>div{top:41%}body.in #hint{bottom:auto;top:calc(max(14px,env(safe-area-inset-top)) + 190px)}}
