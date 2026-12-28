@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- **People on the paths.** Students walk the mapped footpaths, alone or in twos, stop to talk on the Lawn, and thin out after dark.
+- **Sound.** Birds and wind by day, crickets at night, and footsteps that change with the ground. There is a button to turn it off.
+- Going into a hall or up a floor now puts you where there is a way to walk on: in the aisle, facing down the room.
+
 ## 1.1.0
 
 - **Rooms look lived in.** Dorm rooms, classrooms, offices, labs and reading rooms are furnished one by one, with lamps, blinds and sunlight on the floor.

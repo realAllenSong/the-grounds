@@ -34,4 +34,9 @@ web/public/models/aviator.glb is a lighter copy of the scan of the Aviator.
 
 Historic American Buildings Survey, Library of Congress. Public domain drawings of the Pavilions.
 
+Sounds in web/public/sound, cut from field recordings on freesound.org released under CC0:
+birds 563547 (ValentinPetiteau), wind 848978 (gsparrysound), night 857163 (Goldenboy76),
+voices 834339 and room 761024 (IENBA), stone 545543 (rsellick), floor 613723 (dynamique),
+leaves 596460 (frodeims), grass 505833 and wood 505832 (jedg).
+
 three.js, (c) three.js authors, MIT licence.

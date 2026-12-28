@@ -76,7 +76,8 @@ If you are on Grounds, [docs/WANTED.md](docs/WANTED.md) lists the buildings nobo
 ## Limitations
 
 - The sides of a building that no photograph shows are guesses. Houses in town away from the University are guesses too.
-- Indoors, about 40 rooms follow photographs. Every other floor plan is made up.
+- Indoors, about 40 rooms follow photographs. Every other floor plan is made up, and so is the furniture.
+- The people on the paths are invented, and the sounds are public domain recordings made elsewhere.
 - Buildings newer than the 2015 survey have heights estimated from their floors.
 - The statues other than the Aviator are simple likenesses.
 - The Memorial to Enslaved Laborers is built from its published size. The names and the engraved eyes of Isabella Gibbons are left out, and are best seen in person.
@@ -86,7 +87,7 @@ If you are on Grounds, [docs/WANTED.md](docs/WANTED.md) lists the buildings nobo
 
 | Folder | What it holds |
 |---|---|
-| `web/src` | the page: ground, buildings, trees, light, walking, interiors |
+| `web/src` | the page: ground, buildings, trees, light, walking, interiors, people, sound |
 | `web/public` | the data and models the page loads |
 | `campus` | the building notes, and the scripts that turn survey data into the page's data |
 | `rotunda` | the Blender scripts for the Rotunda and the Lawn |
