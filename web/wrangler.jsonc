@@ -1,0 +1,7 @@
+// Serves dist/ as a static site: npm run build && npx wrangler deploy
+{
+  "name": "the-grounds",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "grounds.entropinia.com", "custom_domain": true }]
+}
