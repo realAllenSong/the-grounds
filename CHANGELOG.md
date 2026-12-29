@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- **The Contemplative Commons, from its plans.** The lobby, the Convergence Room, the gallery, the Ninfeo and a movement studio replace one generic hall.
+- **21 lecture halls and classrooms with their real room number, floor and number of seats**, from the 484 seats of Chemistry 402 to the 48 of Rouss 403.
+- Glass walls look out on trees and sky, and go dark at night.
+- Shelves, boards and lamps next door no longer poke through the walls of large halls.
+
 ## 1.2.1
 
 - A phone held sideways gets its own layout, and on small phones the stick no longer covers the floor buttons.

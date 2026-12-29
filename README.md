@@ -76,7 +76,7 @@ If you are on Grounds, [docs/WANTED.md](docs/WANTED.md) lists the buildings nobo
 ## Limitations
 
 - The sides of a building that no photograph shows are guesses. Houses in town away from the University are guesses too.
-- Indoors, about 40 rooms follow photographs. Every other floor plan is made up, and so is the furniture.
+- Indoors, about 40 rooms follow photographs or the architects' plans. Another 21 lecture halls and classrooms have their real room number, floor and number of seats, but their shape and finishes are my guess. Every other floor plan is made up, and so is the furniture.
 - The people on the paths are invented, and the sounds are public domain recordings made elsewhere.
 - Buildings newer than the 2015 survey have heights estimated from their floors.
 - The statues other than the Aviator are simple likenesses.
