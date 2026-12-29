@@ -1,6 +1,7 @@
 // A body to walk with: an upright cylinder that meets the very triangles on screen, slides along them, and steps up onto anything lower than a knee.
 import * as T from 'three'
-const { min, max, abs, hypot, floor, ceil } = Math, RUN = 32, REACH = 3.6, KNEE = .43, HEAD = 1.8
+const { min, max, abs, hypot, floor, ceil } = Math, RUN = 32, REACH = 3.6, HEAD = 1.8
+export const KNEE = .43
 const V = new T.Vector3(), M = new T.Matrix4(), B = new T.Box3(), Q = new T.Box3()
 // boxes round runs of triangles, in the mesh's own space, made the first time somebody comes near it
 function runs(g) {
@@ -51,6 +52,8 @@ export function body(X) {
   let tiles = new Map(), room = new Map(), of = null
   const within = (x, z, foot, f) => { if (of !== X.root() || room.size > 4e5) { of = X.root(); tiles = new Map(); room = new Map() } const a = Math.round(x / 4), b = Math.round(z / 4), c = Math.round(foot), k = a + ',' + b + ',' + c, was = [tris, n, stems, root, age, C.x, C.y, C.z]; let t = tiles.get(k); if (!t) { tris = new Float32Array(9 * 2048); me.look(a * 4, c, b * 4, 0, true); tiles.set(k, t = [tris.slice(0, n * 9), n, stems]) } [tris, n, stems] = t; const r = f(); [tris, n, stems, root, age] = was; C.set(was[5], was[6], was[7]); return r }
   me.room = (x, z, foot, r) => { const i = Math.round(x * 8), j = Math.round(z * 8), k = i + ',' + j + ',' + Math.round(foot * 8), h = of === X.root() ? room.get(k) : undefined; if (h !== undefined) return h; const v = within(i / 8, j / 8, foot, () => deepest(i / 8, j / 8, foot, r)) < .01; room.set(k, v); return v }
+  // At a tight starting point the cached eighth-metre cell can straddle a wall.
+  me.clearAt = (x, z, foot, r) => within(x, z, foot, () => deepest(x, z, foot, r)) < .002
   me.rise = (x, z, foot, base) => within(x, z, foot, () => me.floor(x, z, foot, base))
   me.forget = () => { of = null }
   // the nearest place with room to stand

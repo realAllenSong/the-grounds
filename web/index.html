@@ -1,8 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>The Grounds</title>
 <script>
-// a file can be missing for a few seconds while a new version goes out: fetch it afresh and start again
-addEventListener('error', e => { const t = e.target, u = t && (t.src || t.href); if (!u || !/^(SCRIPT|LINK)$/.test(t.tagName)) return; let n = 0; try { n = +sessionStorage.getItem('again') || 0; sessionStorage.setItem('again', n + 1) } catch (x) { return } if (n < 6) setTimeout(() => fetch(u, { cache: 'reload' }).catch(() => 0).then(() => location.reload()), 600 + n * 1500) }, true)
+// If a deployment replaces a script or stylesheet while this tab is loading,
+// retry a bounded number of times, even if several resources fail together.
+let recovering = false
+addEventListener('error', e => {
+  const t = e.target
+  if (recovering || !(t?.tagName === 'SCRIPT' || t?.rel === 'stylesheet')) return
+  recovering = true
+  let attempts = 3
+  try {
+    attempts = Number(sessionStorage.getItem('again')) || 0
+    sessionStorage.setItem('again', String(attempts + 1))
+  } catch { attempts = 3 }
+  if (attempts < 3) {
+    setTimeout(() => location.reload(), 600 + attempts * 1500)
+    return
+  }
+  const show = () => {
+    const zh = /^zh(?:[-_]|$)/i.test(new URLSearchParams(location.search).get('lang'))
+    document.getElementById('loadmsg').textContent = zh ? '校园加载失败，请检查网络后重试。' : 'The campus could not load. Check your connection and try again.'
+    const button = document.getElementById('retry')
+    button.textContent = zh ? '重新加载' : 'Try again'
+    button.hidden = false
+    button.onclick = () => location.reload()
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show, { once: true })
+  else show()
+}, true)
 </script>
 <meta name="description" content="The University of Virginia's Grounds, rebuilt to scale in the browser. A personal project by an alum, not affiliated with the University.">
 <link rel="canonical" href="https://grounds.entropinia.com/"><meta name="theme-color" content="#2b2430"><link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -18,5 +43,5 @@ addEventListener('error', e => { const t = e.target, u = t && (t.src || t.href);
 <div id="floors" hidden><strong></strong><section id="views"></section><canvas id="map" aria-hidden="true"></canvas><div></div><p id="rooms"></p><button id="leave"></button></div>
 <div id="stick" hidden><i></i></div>
 <button id="about"></button><dialog id="info" tabindex="-1"></dialog>
-<div id="load"><p id="loadmsg"></p><i><b></b></i></div>
+<div id="load"><p id="loadmsg"></p><i><b></b></i><button id="retry" hidden></button></div>
 <script type="module" src="/src/main.js"></script></body></html>

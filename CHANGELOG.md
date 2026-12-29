@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.1
+
+- Search by building and room number, for example `Wilson 402` or `Clark 108`.
+- You can enter a building while the camera is still moving and go straight back in after leaving.
+- Wilson 402 and the entrance to Clemons Library are on the fourth floor.
+- Walking directions account for steps and obstacles. Small phones have more room for the controls.
+- The page retries interrupted downloads and frees old floor textures as you visit more buildings.
+
 ## 1.3.0
 
 - **The Contemplative Commons, from its plans.** The lobby, the Convergence Room, the gallery, the Ninfeo and a movement studio replace one generic hall.
