@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0
+
+- **Better light.** Windows reflect the sky, corners and eaves have soft shade, and polished floors mirror the room above them.
+- **Better trees.** Crowns are full and let light through, bare branches keep their twigs, and leaves are the right size.
+- **Scott Stadium has rows, aisles and a clean brick wall** in place of the raw survey surface.
+- Sofas, chairs and beds are rounded and upholstered. The Contemplative Commons has a relief stone wall and a concrete floor.
+- Slate on the pitched roofs, finer brick, a clean white dome, and a lawn without square patches.
+- Windows in the Contemplative Commons look out on the same autumn trees as outside.
+
 ## 1.3.1
 
 - Search by building and room number, for example `Wilson 402` or `Clark 108`.
