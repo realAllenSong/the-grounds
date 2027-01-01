@@ -1,6 +1,6 @@
 // Going into a building and out again: which building, which floor, on foot or looking down with the ceilings off.
 import * as T from 'three'
-import { Plan, Own, buildFloor, DAYC, CEIL, TASK, SUN, SUNC, AX } from './inside.js'
+import { Plan, Own, buildFloor, hooks, DAYC, CEIL, TASK, SUN, SUNC, AX } from './inside.js'
 import './furnish.js'
 const WHITE = new T.Color(1, .985, .955)
 import { ROOMS } from './rooms.js'
@@ -55,7 +55,7 @@ export function visits(X) {
   }
   function floor(f, keep) {
     if (!keep) { X.nav.finish(); X.stopMotion() }
-    setTimeout(() => me.on && map()); n = Math.max(0, Math.min(P.F - 1, f)); if (!P.floors[n]) root.add(buildFloor(P, n).group); show(); clearTimeout(me.t); me.t = setTimeout(() => { for (const q of b.build ? P.levels.keys() : [n - 1, n + 1, ...Array.from({ length: P.F }, (_, i) => i).filter(near2)]) if (me.on && q >= 0 && q < P.F && !P.floors[q]) { root.add(buildFloor(P, q).group); show() } }, 250)
+    setTimeout(() => me.on && map()); n = Math.max(0, Math.min(P.F - 1, f)); if (!P.floors[n]) root.add(buildFloor(P, n).group); show(); clearTimeout(me.t); me.t = setTimeout(() => { const open = b.build ? null : P.over(...P.toUV(cam.position.x, -cam.position.z)); for (const q of b.build ? P.levels.keys() : [...Array.from({ length: open?.span > 1 ? open.span : 0 }, (_, i) => open.f + i), n - 1, n + 1, ...Array.from({ length: P.F }, (_, i) => i).filter(near2)]) if (me.on && q >= 0 && q < P.F && !P.floors[q]) { root.add(buildFloor(P, q, show).group); show() } }, 250)
     if (keep) return; if (X.mode() === 'walk') { const [u, v] = P.toUV(cam.position.x, -cam.position.z), [a, c, w] = settle(...free(u, v, n)), [x, y] = P.toXY(a, c); cam.position.set(x, P.z + P.lv(n) + 1.65, -y); aim(w) } else { const d = P.z + P.lv(n) - orbit.target.y; orbit.target.y += d; orbit.cursor.y += d; cam.position.y += d } }
   // stand at the back of a named room, looking at its front
   const hall = h => { if (h.view) { const [x, y, tx, ty] = h.view, k = h.scale; h = { ...h, spot: [x * k, y * k, tx * k, ty * k] } } const back = [0, .1, -.1, .2, -.2, .3, -.3], _ = (floor(h.f, true), fresh()), at = (x, y) => { const c = Math.cos(h.a), q = Math.sin(h.a); return [h.u + x * c - y * q, h.v + x * q + y * c] }, z0 = h.f * P.H, end = h.spot ? at(h.spot[2], h.spot[3]) : at(0, h.d / 2 - 1), way = []; const deep = h.spot ? h.spot[1] + 3 : -h.d * .15; for (let y = h.spot ? h.spot[1] : -h.d / 2 + 1.2; y < deep; y += .4) for (const x of h.spot ? [0, .02, -.02, .05, -.05, .1, -.1] : back) { const [u, v] = at(x * h.w + (h.spot ? h.spot[0] : 0), y), z = P.height(u, v, z0); if (P.id[P.cell(u, v)] !== h.id || [[0, 0], [.4, 0], [-.4, 0], [0, .4], [0, -.4]].some(([p, q]) => P.blocked(u + p, v + q, z)) || !bare(u, v, z)) continue; const dir = Math.atan2(end[1] - v, end[0] - u); let m = 0, w = dir; for (const t of [0, .12, -.12, .25, -.25, .4, -.4]) { const d = ahead(u, v, dir + t, z, 8) - Math.abs(t) * 3; if (d > m + .2) { m = d; w = dir + t } } way.push([m - way.length * .02, u, v, z, w]); if (m > 6 || way.length > 90) break }
@@ -66,13 +66,15 @@ export function visits(X) {
     me.view = 'walk'
     free3()
     const [, u, v, z, dir] = way.reduce((a, b) => b[0] > a[0] + .5 ? b : a); if (X.mode() !== 'walk') { X.set('walk'); orbit.enabled = false; cam.fov = X.fov(); cam.updateProjectionMatrix() } const [a, b2] = P.toXY(u, v); cam.position.set(a, P.z + z + 1.65, -b2); aim(dir); show(); X.text(); return true }
+  const title = t => (X.lang() === 'zh' && t.zh) || t.name?.replace('Pavillion', 'Pavilion') || W().here
+  me.ready = (t, room) => cache.get(t)?.floors.some(Boolean) && !room ? null : hooks.door?.(t, room); me.title = title
   me.hall = k => P.halls?.[k] && hall(P.halls[k])
   me.enter = (t, f = 0, at, room) => {
     if (me.on) me.leave(true, true)
     X.stopMotion(true)
     b = t
     if (!cache.has(b)) { if (cache.size > 2) { const k = cache.keys().next().value; drop(cache.get(k)); cache.delete(k) } cache.set(b, b.build ? new Own(b) : new Plan(b)) } P = cache.get(b); back = { p: cam.position.clone(), t: orbit.target.clone(), m: X.mode(), y: X.yaw() }; me.on = true; me.P = P; AX.value.set(P.O.c, P.O.s); root.clear(); for (const q of P.floors) if (q) root.add(q.group); root.visible = true; cut(true); document.body.classList.add('in'); $('#enter').hidden = true; $('#floors').hidden = false; me.view = 'walk'; free3()
-    const B = $('#floors div'); B.replaceChildren(...Array.from({ length: P.F }, (_, i) => { const q = document.createElement('button'); q.textContent = b.level ? b.level[i] : i + 1; q.dataset.f = i; q.onclick = () => X.soft(() => floor(i)); return q })); $('#rooms').replaceChildren(...(P.halls || []).map(h => { const q = document.createElement('button'); q.textContent = roomName(h.name); q.onclick = () => X.soft(() => hall(h)); return q })); X.set('walk'); orbit.enabled = false; cam.rotation.order = 'YXZ'; cam.fov = X.fov(); cam.updateProjectionMatrix(); floor(b.start ?? f, true); me.words()
+    const B = $('#floors div'); B.replaceChildren(...Array.from({ length: P.F }, (_, i) => { const q = document.createElement('button'); q.textContent = b.level ? b.level[i] : i + 1; q.dataset.f = i; q.onclick = () => X.soft(() => floor(i), () => hooks.storey?.(P, i)); return q })); $('#rooms').replaceChildren(...(P.halls || []).map(h => { const q = document.createElement('button'); q.textContent = roomName(h.name); q.onclick = () => X.soft(() => hall(h), () => hooks.storey?.(P, h.f)); return q })); X.set('walk'); orbit.enabled = false; cam.rotation.order = 'YXZ'; cam.fov = X.fov(); cam.updateProjectionMatrix(); floor(b.start ?? f, true); me.words()
     let u, v, y; if (at || b.spawn) [u, v, y] = at || b.spawn; else { const s = back.m === 'walk' ? P.toUV(back.p.x, -back.p.z) : (() => { let m, k = 1e9; for (let i = 0; i < P.ring.length; i++) { const q = P.ring[i], w = P.ring[(i + 1) % P.ring.length], x = (q[0] + w[0]) / 2, z = (q[1] + w[1]) / 2, [wx, wy] = P.toXY(x, z), h = Math.abs(G.at(wx, -wy) - P.z) - Math.min(20, Math.hypot(w[0] - q[0], w[1] - q[1])) * .1; if (h < k) { k = h; m = [x, z] } } return m })(); let k = 0, m = 1e9; for (let i = 0; i < P.id.length; i++) if (P.id[i] === 0) { const [x, z] = P.mid(i % P.nx, (i / P.nx) | 0), q = Math.hypot(x - s[0], z - s[1]); if (q < m) { m = q; k = i } } [u, v] = P.mid(k % P.nx, (k / P.nx) | 0) } if (!at) { [u, v] = free(u, v, n); if (y === undefined) [u, v, y] = settle(u, v) }
     y ??= face(u, v); const [x, w] = P.toXY(u, v); cam.position.set(x, P.z + P.lv(n) + 1.65, -w); aim(y); orbit.target.set(x, P.z + P.lv(n), -w); show(); if (!at && f === 0 && P.halls?.length) {
       const requested = room && P.halls.find(h => h.room === room)
@@ -114,7 +116,7 @@ export function visits(X) {
     let t = null; if (X.mode() === 'walk') { let m = 3.2; for (const o of all) { if (Math.abs(o.x - cam.position.x) + Math.abs(o.y + cam.position.z) > 220) continue; const d = dist(o, cam.position.x, -cam.position.z); if (d < m) { m = d; t = o } } } else if (X.picked()) t = byName(X.picked()); if (force || t !== near) { near = t; $('#enter').hidden = !t; me.words() } }
   $('#enter').onclick = () => {
     const target = near, room = X.mode() === 'orbit' && X.picked()?.room
-    if (target) X.soft(() => { if (!me.on && near === target) me.enter(target, 0, undefined, room) })
+    if (target) X.soft(() => { if (!me.on && near === target) me.enter(target, 0, undefined, room) }, () => me.ready(target, room), title(target))
   }
   $('#leave').onclick = () => X.soft(() => me.leave()); me.root = root; Object.defineProperty(me, 'near', { get: () => near }); me.at = (x, y, h) => { for (const o of all) if (Math.abs(o.x - x) + Math.abs(o.y - y) < 260 && h < o.z + Math.max(3, (o.floors || 2) * (o.H || 4)) + 2.5 && inR(o.ring, x, y)) return o; return null }; me.all = all; me.find = s => all.find(o => o.name?.includes(s)); me.floor = floor; Object.defineProperty(me, 'n', { get: () => n }); return me
 }

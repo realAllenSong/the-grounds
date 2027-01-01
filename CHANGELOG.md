@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.0
+
+- **Made for eye level.** Real brick, worn asphalt, cut stone, mown grass, and light in the air. Your own arms and shoes are there when you look down.
+- **Streets with traffic.** Kerbs, crossings, stop lines, signs and bus stops. Cars park in the lots, turn at corners and give way.
+- **People with faces, clothes and a walk.**
+- **Windows have rooms behind them**, with blinds and curtains, and light up with the hour.
+- **Going inside no longer freezes the page.** The rooms are made in the background while the door is closed, on phones too.
+- **The Rotunda can be walked from the ground floor to the gallery.**
+- Every lecture hall can be reached on foot, with all its seats in place. Desks and doors no longer stand in the way.
+- Trees stand behind the kerb. More than 1,300 had their trunk in the street.
+- The picture stays steady while you walk, and the page adjusts its detail to your screen and machine.
+
 ## 1.4.0
 
 - **Better light.** Windows reflect the sky, corners and eaves have soft shade, and polished floors mirror the room above them.

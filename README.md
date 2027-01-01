@@ -77,7 +77,7 @@ If you are on Grounds, [docs/WANTED.md](docs/WANTED.md) lists the buildings nobo
 
 - The sides of a building that no photograph shows are guesses. Houses in town away from the University are guesses too.
 - Indoors, about 40 rooms follow photographs or the architects' plans. Another 21 lecture halls and classrooms have their real room number, floor and number of seats, but their shape and finishes are my guess. Every other floor plan is made up, and so is the furniture.
-- The people on the paths are invented, and the sounds are public domain recordings made elsewhere.
+- The people, the cars and the small things along the streets (signs, hydrants, benches) are invented. The faces were made with an image generator and belong to nobody. The sounds are public domain recordings made elsewhere.
 - Buildings newer than the 2015 survey have heights estimated from their floors.
 - The statues other than the Aviator are simple likenesses.
 - The Memorial to Enslaved Laborers is built from its published size. The names and the engraved eyes of Isabella Gibbons are left out, and are best seen in person.

@@ -39,4 +39,7 @@ birds 563547 (ValentinPetiteau), wind 848978 (gsparrysound), night 857163 (Golde
 voices 834339 and room 761024 (IENBA), stone 545543 (rsellick), floor 613723 (dynamique),
 leaves 596460 (frodeims), grass 505833 and wood 505832 (jedg).
 
+Pictures in web/public/skin (brick, granite, asphalt, bark, cloth, faces) were made with an image
+generator. The faces belong to nobody.
+
 three.js, (c) three.js authors, MIT licence.

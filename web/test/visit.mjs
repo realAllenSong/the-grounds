@@ -61,10 +61,12 @@ try {
   assert.equal(await page.title(), '弗大校园')
   assert.equal(await page.$eval('#clock', el => el.textContent), '15:36')
   assert.equal(await page.evaluate(() => __uva.cam.position.toArray().every(Number.isFinite)), true)
-  const stats = await page.evaluate(rows => {
+  const stats = await page.evaluate(async rows => {
     const U = __uva, I = U.inside, input = document.querySelector('#q')
     const failures = []
     let seats = 0
+    // the rooms are made beside the page: the door opens when they are ready
+    const until = async ok => { for (let t = performance.now(); !ok() && performance.now() - t < 20000;) await new Promise(r => setTimeout(r, 20)); return ok() }
     for (const { name, space, seats: count, floor } of rows) {
       const room = space.split(' ')[1]
       input.value = name + ' ' + room
@@ -73,16 +75,17 @@ try {
       if (!choice) { failures.push([input.value, 'missing']); continue }
       choice.click()
       document.querySelector('#enter').click()
-      if (!I.on) { failures.push([input.value, 'entry']); continue }
+      if (!await until(() => I.on)) { failures.push([input.value, 'entry']); continue }
       const P = I.P, c = U.cam.position
       U.stride(1 / 30, performance.now(), 0, 0)
       I.tick()
       const id = P.id[P.cell(...P.toUV(c.x, -c.z))], h = P.halls.find(h => h.id === id)
       if (!P.b.name.startsWith(name) || h?.room !== room || h.seats !== count ||
-        h.empty !== 0 || I.n + 1 !== floor || I.solid(c.x, c.z)) {
-        failures.push([input.value, P.b.name, h?.name, I.n + 1, h?.empty])
+        P.floors[I.n].unseated.length || I.n + 1 !== floor || I.solid(c.x, c.z)) {
+        failures.push([input.value, P.b.name, h?.name, I.n + 1, P.floors[I.n].unseated])
       } else seats += count
       document.querySelector('#leave').click()
+      if (!await until(() => !I.on)) { failures.push([input.value, 'leaving']); break }
     }
     return { failures, seats }
   }, classrooms)
@@ -93,6 +96,7 @@ try {
   await wait(() => __uva.inside.on)
   assert.deepEqual((await current()).slice(-2), ['Entrance and service desk', 3])
   await page.tap('#rooms button:first-child')
+  await wait(() => __uva.inside.n === 0)
   assert.deepEqual((await current()).slice(-2), ['First-floor study hall', 0])
   await page.tap('#leave')
   await wait(() => !__uva.inside.on)

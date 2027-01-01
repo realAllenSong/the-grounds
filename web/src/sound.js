@@ -20,11 +20,11 @@ export function sound({ m, D, phone }) {
   me.toggle = () => { on = !on; try { localStorage.setItem('sound', on ? 'on' : 'off') } catch { } if (on) begin(); else if (A) { to(main.gain, 0, .08); setTimeout(() => !on && A.suspend(), 400) } return on }
   me.touch = walking => { if (walking) begun = true; if (begun && !document.hidden) begin() }
   document.addEventListener('visibilitychange', () => { if (!A) return; if (document.hidden) A.suspend(); else if (on) A.resume() })
-  let due = 0, was = 0, pace = 0
+  let due = 0, was = 0, pace = 0, heel
   // S: what the frame knows: x, z, high, walking, inside (its use, or null), night, crowd
   me.tick = (now, S) => {
     const d = hypot(S.x - px, S.z - pz); px = S.x; pz = S.z; const dt = max(1, now - was); was = now; pace += (d / dt * 1000 - pace) * min(1, dt / 200); if (!A || !on) return; const stride = pace > 5 ? 1.25 : .78
-    if (S.walking && d < 1.2) { gone += d; if (gone > stride) { gone = 0; if (S.inside) step(/dorm|flat|house|church|own/.test(S.inside) ? 'wood' : 'floor', .30); else if (hard(S.x, S.z)) step('stone', .30); else { step('grass', .34); if (random() < .45) step('leaves', .14) } } else if (d < .002) gone = max(gone - .01, stride * .5) }
+    if (S.walking && d < 1.2) { gone += d; if (S.heel === undefined ? gone > stride : S.heel !== heel) { gone = 0; heel = S.heel; const loud = S.heel === undefined ? 1 : .5 + .6 * S.force; if (S.inside) step(/dorm|flat|house|church|own/.test(S.inside) ? 'wood' : 'floor', .30 * loud); else if (hard(S.x, S.z)) step('stone', .30 * loud); else { step('grass', .34 * loud); if (random() < .45) step('leaves', .14 * loud) } } else if (d < .002) gone = max(gone - .01, stride * .5) }
     if (now < due) return; due = now + 250; const I = !!S.inside, up = min(1, max(0, (S.high - 8) / 140)), day = 1 - S.night
     to(main.gain, begun ? .85 : 0, .8); to(air.frequency, I ? 520 : 18000, .25); to(out.gain, I ? .34 : 1, .25); to(gain.birds.gain, day * (.55 - .4 * up)); to(gain.wind.gain, .30 + .45 * up); to(gain.night.gain, S.night * (.6 - .4 * up)); to(gain.voices.gain, min(.38, S.crowd * .035) * (1 - up)); to(gain.room.gain, I ? .30 : 0, .3)
   }
