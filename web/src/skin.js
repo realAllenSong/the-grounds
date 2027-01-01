@@ -1,7 +1,7 @@
 // Real wear for what stands close to the eye. A layer is a change of colour (1 = none) and a height, so every wall keeps the colour it was given. Pictures: public/skin, colour above, height below.
 import * as T from 'three'
 // metres covered [across, up], depth in metres
-const SKINS = { redbrick: [.88, 1, .007], granite: [1, 1, .0016], asphalt: [2, 2, .004], walk: [2, 2, .004], bark: [.6, .9, .02] }, names = Object.keys(SKINS), NL = names.length
+const SKINS = { redbrick: [.88, 1, .007], granite: [1, 1, .0016], asphalt: [2, 2, .004], bark: [.6, .9, .02] }, names = Object.keys(SKINS), NL = names.length
 const flat = new T.DataArrayTexture(new Uint8Array([128, 128, 128, 255]), 1, 1, 1); flat.needsUpdate = true
 // how many of the screen's dots are really drawn along each side
 export const FINE = { k: 1 }
